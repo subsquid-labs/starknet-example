@@ -1,5 +1,13 @@
 # starknet-example
 
+> **⚠️ Data source discontinued.** The SQD Network gateway and Portal dataset for
+> Starknet have been retired — `https://v2.archive.subsquid.io/network/starknet-mainnet`
+> and `https://portal.sqd.dev/datasets/starknet-mainnet` both return 404. As a result
+> **this template can no longer sync from SQD infrastructure.** It is kept for
+> reference and still builds, but it will not ingest data without an alternative
+> source. See the deprecation announcement:
+> https://docs.sqd.dev/announcements/gateway-deprecations-may-2026
+
 This project shows how one can index USDC transfers on Starknet using Subsquid SDK.
 
 ## About SDK
@@ -48,9 +56,9 @@ npx squid-typeorm-migration apply
 # Run indexer
 node -r dotenv/config lib/main.js
 
-# Checkout indexed swaps
+# Checkout indexed transfers
 docker exec "$(basename "$(pwd)")-db-1" psql -U postgres \
-  -c "SELECT block, from, to, value FROM exchange ORDER BY id LIMIT 10"
+  -c 'SELECT id, block, "from", "to", value FROM transfer ORDER BY id LIMIT 10'
 ```
 
 For further details, please consult heavily commented [main.ts](./src/main.ts). 
